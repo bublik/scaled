@@ -8,15 +8,16 @@ Gem::Specification.new do |spec|
   spec.authors = ["Voloshyn Ruslan"]
   spec.email = ["rebisall@gmail.com"]
 
-  spec.summary = "Tailscale client for rails app."
-  spec.description = "TODO: Write a longer description or delete this line."
-  spec.homepage = "TODO: Put your gem's website or public repo URL here."
+  spec.summary = "Read-only Ruby client for Tailscale API"
+  spec.description = "Scaled provides a read-only Ruby SDK for Tailscale API endpoints: " \
+                     "devices, keys, and logs. Supports API token and OAuth client credentials authentication."
+  spec.homepage = "https://github.com/grumbler/scaled"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2.0"
 
-  spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
+  spec.metadata["allowed_push_host"] = "https://rubygems.org"
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "TODO: Put your gem's public repo URL here."
+  spec.metadata["source_code_uri"] = spec.homepage
   spec.metadata["rubygems_mfa_required"] = "true"
 
   # Specify which files should be added to the gem when it is released.
