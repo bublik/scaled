@@ -1,0 +1,63 @@
+module Scaled
+  VERSION: String
+
+  def self.client: (**untyped kwargs) -> Client
+
+  class Error < StandardError
+    attr_reader status: Integer?
+    attr_reader response_body: Hash[String, untyped] | String | nil
+    attr_reader request_id: String?
+  end
+
+  class AuthenticationError < Error
+  end
+
+  class AuthorizationError < Error
+  end
+
+  class NotFoundError < Error
+  end
+
+  class RateLimitError < Error
+  end
+
+  class ValidationError < Error
+  end
+
+  class ServerError < Error
+  end
+
+  class Client
+    attr_reader tailnet: String
+
+    def initialize: (?api_token: String?, ?auth: untyped, ?oauth: Hash[Symbol, untyped]?, ?tailnet: String, **untyped http_options) -> void
+    def get: (String path, ?query: Hash[Symbol | String, untyped]?) -> untyped
+    def post: (String path, ?body: untyped, ?query: Hash[Symbol | String, untyped]?) -> untyped
+    def put: (String path, ?body: untyped, ?query: Hash[Symbol | String, untyped]?) -> untyped
+    def patch: (String path, ?body: untyped, ?query: Hash[Symbol | String, untyped]?) -> untyped
+    def delete: (String path, ?query: Hash[Symbol | String, untyped]?) -> untyped
+    def devices: () -> Resources::Devices
+    def keys: () -> Resources::Keys
+    def logs: () -> Resources::Logs
+  end
+
+  module Resources
+    class Devices
+      def initialize: (Client client) -> void
+      def list: (?query: Hash[Symbol | String, untyped]?) -> untyped
+      def get: (String device_id) -> untyped
+    end
+
+    class Keys
+      def initialize: (Client client) -> void
+      def list: (?query: Hash[Symbol | String, untyped]?) -> untyped
+      def get: (String key_id) -> untyped
+    end
+
+    class Logs
+      def initialize: (Client client) -> void
+      def configuration: (?query: Hash[Symbol | String, untyped]?) -> untyped
+      def network: (?query: Hash[Symbol | String, untyped]?) -> untyped
+    end
+  end
+end
