@@ -187,59 +187,7 @@ curl -sS \
   "https://api.tailscale.com/api/v2/tailnet/-/devices"
 ```
 
-### Get one device
-
-```ruby
-response = client.devices.get("device-id")
-```
-
-```bash
-curl -sS \
-  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
-  "https://api.tailscale.com/api/v2/device/device-id"
-```
-
-### List keys
-
-```ruby
-response = client.keys.list
-```
-
-```bash
-curl -sS \
-  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
-  "https://api.tailscale.com/api/v2/tailnet/-/keys"
-```
-
-### Read configuration logs
-
-```ruby
-response = client.logs.configuration(query: { limit: 100 })
-```
-
-```bash
-curl -sS \
-  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
-  "https://api.tailscale.com/api/v2/tailnet/-/logging/configuration?limit=100"
-```
-
-### Read network logs
-
-```ruby
-response = client.logs.network(query: { limit: 100 })
-```
-
-```bash
-curl -sS \
-  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
-  "https://api.tailscale.com/api/v2/tailnet/-/logging/network?limit=100"
-```
-
-## Example responses
-
-Response shapes vary by account features and scopes. Examples:
-
-### Devices list (`client.devices.list`)
+Example server response:
 
 ```json
 {
@@ -258,7 +206,47 @@ Response shapes vary by account features and scopes. Examples:
 }
 ```
 
-### Keys list (`client.keys.list`)
+### Get one device
+
+```ruby
+response = client.devices.get("device-id")
+```
+
+```bash
+curl -sS \
+  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
+  "https://api.tailscale.com/api/v2/device/device-id"
+```
+
+Example server response:
+
+```json
+{
+  "id": "n123456CNTRL",
+  "name": "macbook-pro.tailnet.ts.net",
+  "hostname": "macbook-pro",
+  "addresses": ["100.101.102.103", "fd7a:115c:a1e0::abcd:1234"],
+  "user": "user@example.com",
+  "os": "macOS",
+  "created": "2026-03-12T07:12:30Z",
+  "lastSeen": "2026-03-12T08:25:44Z",
+  "authorized": true
+}
+```
+
+### List keys
+
+```ruby
+response = client.keys.list
+```
+
+```bash
+curl -sS \
+  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
+  "https://api.tailscale.com/api/v2/tailnet/-/keys"
+```
+
+Example server response:
 
 ```json
 {
@@ -281,7 +269,19 @@ Response shapes vary by account features and scopes. Examples:
 }
 ```
 
-### Configuration logs (`client.logs.configuration`)
+### Read configuration logs
+
+```ruby
+response = client.logs.configuration(query: { limit: 100 })
+```
+
+```bash
+curl -sS \
+  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
+  "https://api.tailscale.com/api/v2/tailnet/-/logging/configuration?limit=100"
+```
+
+Example server response:
 
 ```json
 {
@@ -299,7 +299,19 @@ Response shapes vary by account features and scopes. Examples:
 }
 ```
 
-### Network logs (`client.logs.network`)
+### Read network logs
+
+```ruby
+response = client.logs.network(query: { limit: 100 })
+```
+
+```bash
+curl -sS \
+  -H "Authorization: Bearer ${TAILSCALE_API_TOKEN}" \
+  "https://api.tailscale.com/api/v2/tailnet/-/logging/network?limit=100"
+```
+
+Example server response:
 
 ```json
 {
