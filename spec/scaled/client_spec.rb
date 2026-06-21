@@ -37,5 +37,13 @@ RSpec.describe Scaled::Client do
     it "returns logs resource" do
       expect(client.logs).to be_a(Scaled::Resources::Logs)
     end
+
+    it "returns acl resource" do
+      expect(client.acl).to be_a(Scaled::Resources::Acl)
+    end
+
+    it "returns device_routes resource" do
+      expect(client.device_routes).to be_a(Scaled::Resources::DeviceRoutes)
+    end
   end
 end

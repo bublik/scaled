@@ -39,6 +39,8 @@ module Scaled
     def devices: () -> Resources::Devices
     def keys: () -> Resources::Keys
     def logs: () -> Resources::Logs
+    def acl: () -> Resources::Acl
+    def device_routes: () -> Resources::DeviceRoutes
   end
 
   module Resources
@@ -58,6 +60,16 @@ module Scaled
       def initialize: (Client client) -> void
       def configuration: (?query: Hash[Symbol | String, untyped]?) -> untyped
       def network: (?query: Hash[Symbol | String, untyped]?) -> untyped
+    end
+
+    class Acl
+      def initialize: (Client client) -> void
+      def get: (?query: Hash[Symbol | String, untyped]?) -> untyped
+    end
+
+    class DeviceRoutes
+      def initialize: (Client client) -> void
+      def get: (String device_id) -> untyped
     end
   end
 end

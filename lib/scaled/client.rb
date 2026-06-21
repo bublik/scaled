@@ -6,6 +6,8 @@ require_relative "http"
 require_relative "resources/devices"
 require_relative "resources/keys"
 require_relative "resources/logs"
+require_relative "resources/acl"
+require_relative "resources/device_routes"
 
 module Scaled
   # Main entry point for interacting with Tailscale API.
@@ -80,6 +82,16 @@ module Scaled
     # @return [Scaled::Resources::Logs]
     def logs
       @logs ||= Resources::Logs.new(self)
+    end
+
+    # @return [Scaled::Resources::Acl]
+    def acl
+      @acl ||= Resources::Acl.new(self)
+    end
+
+    # @return [Scaled::Resources::DeviceRoutes]
+    def device_routes
+      @device_routes ||= Resources::DeviceRoutes.new(self)
     end
 
     private

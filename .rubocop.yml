@@ -15,3 +15,23 @@ Metrics/BlockLength:
 Metrics/ClassLength:
   Exclude:
     - "lib/scaled/http.rb"
+
+Metrics/MethodLength:
+  Exclude:
+    - "examples/**/*.rb"
+
+Metrics/AbcSize:
+  Exclude:
+    - "examples/**/*.rb"
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - "examples/**/*.rb"
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - "examples/**/*.rb"
+
+Style/Documentation:
+  Exclude:
+    - "examples/**/*.rb"
