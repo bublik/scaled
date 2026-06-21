@@ -10,7 +10,8 @@ Gem::Specification.new do |spec|
 
   spec.summary = "Read-only Ruby client for Tailscale API"
   spec.description = "Scaled provides a read-only Ruby SDK for Tailscale API endpoints: " \
-                     "devices, keys, and logs. Supports API token and OAuth client credentials authentication."
+                     "devices, device routes, keys, logs, and the policy file (ACL). " \
+                     "Supports API token and OAuth client credentials authentication."
   spec.homepage = "https://github.com/bublik/scaled"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2.0"
